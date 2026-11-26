@@ -58,7 +58,25 @@ void insert(int key)
 
     hashTable[index].push_back(key);
 }
+// Search for a key in the hash table
+void searchKey(int key)
+{
+    int index = hashFunction(key);
 
+    for (int value : hashTable[index])
+    {
+        if (value == key)
+        {
+            cout << "\nKey " << key
+                 << " found at index "
+                 << index << endl;
+            return;
+        }
+    }
+
+    cout << "\nKey " << key
+         << " not found!" << endl;
+}
 // Display hash table
 void display()
 {
@@ -112,7 +130,12 @@ displayHashCalculations(data, 20);
 for (int i = 0; i < 20; i++)
     insert(data[i]);
 
-    display();
+// Display hash table
+display();
 
-    return 0;
+// Search functionality
+searchKey(43);
+searchKey(100);
+
+return 0;
 }
