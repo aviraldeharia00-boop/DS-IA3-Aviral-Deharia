@@ -1,0 +1,81 @@
+// Name: Aviral Deharia
+// PRN: 202501100213
+// Roll No: 63
+// Project: Cold Drink Flavour Hashing
+// Hashing Method: Mid-Square
+// Collision Handling: Separate Chaining
+
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+const int TABLE_SIZE = 17;
+
+vector<int> hashTable[TABLE_SIZE];
+
+// Mid-square hash function
+int hashFunction(int key)
+{
+    long long square = 1LL * key * key;
+
+    string s = to_string(square);
+
+    while (s.length() < 4)
+        s = "0" + s;
+
+    int middle = stoi(s.substr(1, 2));
+
+    return middle % TABLE_SIZE;
+}
+
+// Insert element using separate chaining
+void insert(int key)
+{
+    int index = hashFunction(key);
+    hashTable[index].push_back(key);
+}
+
+// Display hash table
+void display()
+{
+    cout << "\nHASH TABLE\n";
+
+    for (int i = 0; i < TABLE_SIZE; i++)
+    {
+        cout << i << " : ";
+
+        if (hashTable[i].empty())
+            cout << "NULL";
+
+        for (int key : hashTable[i])
+            cout << key << " -> ";
+
+        if (!hashTable[i].empty())
+            cout << "NULL";
+
+        cout << endl;
+    }
+}
+
+int main()
+{
+    int data[20] = {
+        13, 26, 39, 52, 65,
+        78, 91, 4, 17, 30,
+        43, 56, 69, 82, 95,
+        8, 21, 34, 47, 60
+    };
+
+    cout << "PRN: 202501100213\n";
+    cout << "Domain: Cold Drink Flavours\n";
+    cout << "Hashing: Mid-Square Method\n";
+    cout << "Collision Handling: Separate Chaining\n";
+
+    for (int i = 0; i < 20; i++)
+        insert(data[i]);
+
+    display();
+
+    return 0;
+}
