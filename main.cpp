@@ -70,10 +70,21 @@ int main()
     cout << "PRN: 202501100213\n";
     cout << "Domain: Cold Drink Flavours\n";
     cout << "Hashing: Mid-Square Method\n";
-    cout << "Collision Handling: Separate Chaining\n";
+cout << "Collision Handling: Separate Chaining\n";
 
-    for (int i = 0; i < 20; i++)
-        insert(data[i]);
+// Display generated dataset
+cout << "\nGenerated Dataset:\n";
+
+for (int i = 0; i < 20; i++)
+{
+    cout << data[i] << " ";
+}
+
+cout << "\n";
+
+// Insert elements into hash table
+for (int i = 0; i < 20; i++)
+    insert(data[i]);
 
     display();
 
