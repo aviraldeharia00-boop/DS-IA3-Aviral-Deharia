@@ -28,6 +28,21 @@ int hashFunction(int key)
 
     return middle % TABLE_SIZE;
 }
+// Display hash calculation for each key
+void displayHashCalculations(int data[], int n)
+{
+    cout << "\nHASH CALCULATIONS\n";
+    cout << "Key\tSquare\t\tHash Index\n";
+
+    for (int i = 0; i < n; i++)
+    {
+        long long square = 1LL * data[i] * data[i];
+
+        cout << data[i] << "\t"
+             << square << "\t\t"
+             << hashFunction(data[i]) << endl;
+    }
+}
 
 // Insert element using separate chaining
 void insert(int key)
@@ -81,6 +96,9 @@ for (int i = 0; i < 20; i++)
 }
 
 cout << "\n";
+
+// Display hash calculations
+displayHashCalculations(data, 20);
 
 // Insert elements into hash table
 for (int i = 0; i < 20; i++)
