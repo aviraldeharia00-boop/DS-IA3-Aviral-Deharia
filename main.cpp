@@ -48,6 +48,14 @@ void displayHashCalculations(int data[], int n)
 void insert(int key)
 {
     int index = hashFunction(key);
+
+    if (!hashTable[index].empty())
+    {
+        cout << "Collision detected! Key: "
+             << key << " at index: "
+             << index << endl;
+    }
+
     hashTable[index].push_back(key);
 }
 
