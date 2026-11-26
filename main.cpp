@@ -98,7 +98,25 @@ void display()
         cout << endl;
     }
 }
+// Display hash table statistics
+void displayStatistics()
+{
+    int occupied = 0;
+    int total = 0;
 
+    for (int i = 0; i < TABLE_SIZE; i++)
+    {
+        if (!hashTable[i].empty())
+            occupied++;
+
+        total += hashTable[i].size();
+    }
+
+    cout << "\nHASH TABLE STATISTICS\n";
+    cout << "Total elements: " << total << endl;
+    cout << "Occupied buckets: " << occupied << endl;
+    cout << "Empty buckets: " << TABLE_SIZE - occupied << endl;
+}
 int main()
 {
     int data[20] = {
@@ -137,5 +155,7 @@ display();
 searchKey(43);
 searchKey(100);
 
+// Display statistics
+displayStatistics();
 return 0;
 }
